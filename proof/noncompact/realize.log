@@ -1,0 +1,13 @@
+[4, 5] ((2, 1, 0), 'finite-volume', 'finite facets')
+[3, 3, 3, 4, 3] ((5, 1, 0), 'finite-volume', 'finite facets')
+[3, 4, 3, 3, 3] ((5, 1, 0), 'finite-volume', 'infinite facets')
+[3, 3, 7] ((3, 1, 0), 'infinite-volume', 'finite facets')
+[7, 3, 3] ((3, 1, 0), 'infinite-volume', 'infinite facets')
+['inf', 3] ((2, 1, 0), 'finite-volume', 'infinite facets')
+[3, 'inf'] ((2, 1, 0), 'finite-volume', 'finite facets')
+['inf', 'inf'] ((2, 1, 0), 'finite-volume', 'infinite facets')
+[3, 3, 3, 3, 3, 'inf'] ((6, 1, 0), 'infinite-volume', 'finite facets')
+['inf:3/2', 3, 3] ((3, 1, 0), 'infinite-volume', 'infinite facets')
+['inf', 'inf', 'inf', 'inf', 'inf', 'inf'] ((5, 2, 0), 'impossible in a Lorentz space')
+[4, 3, 4] ((3, 0, 1), 'outside full-rank hyperbolic case')
+PASS exact inertia examples

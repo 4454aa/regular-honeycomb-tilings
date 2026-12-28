@@ -1,0 +1,113 @@
+{
+  "levels": {
+    "1": {
+      "total": 1,
+      "certified": 1,
+      "indices": [
+        1
+      ],
+      "complete": true
+    },
+    "2": {
+      "total": 1,
+      "certified": 1,
+      "indices": [
+        1
+      ],
+      "complete": true
+    },
+    "3": {
+      "total": 2,
+      "certified": 2,
+      "indices": [
+        1,
+        2
+      ],
+      "complete": true
+    },
+    "4": {
+      "total": 5,
+      "certified": 5,
+      "indices": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "complete": true
+    },
+    "5": {
+      "total": 16,
+      "certified": 16,
+      "indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "complete": true
+    },
+    "6": {
+      "total": 55,
+      "certified": 30,
+      "indices": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        15,
+        16,
+        17,
+        21,
+        22,
+        24,
+        25,
+        27,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        39,
+        42,
+        43,
+        44,
+        46,
+        47,
+        50,
+        51
+      ],
+      "complete": false
+    }
+  },
+  "verified_certificates": 55,
+  "models": {
+    "2f6cd4d51dc3a24af5dcc8cefdbdf23665b6b9b6d7db597cab18eb593016cdcc": "N6_model_F2.json",
+    "59a407ca81bdbb3534d3f1a998ef591d594671802d22131869f9f8d5bb9c5fd9": "N6_model_F3.json",
+    "1b3b1c765da1d2a4e5d992c05911471bb7cde5e71e71bdca8376e322e7d150c7": "N6_model_F5.json",
+    "ef1e30246d3b9a3b6883f9f15568d2e6293268c95172e7e23d2c308abc874ded": "straight4_boundary_model.json",
+    "6c91ff9d0816a2ce9eeb360566f0571e030e9b93d801f9d61d6495b7ae7a1d0d": "cross5_boundary_model.json",
+    "67143f2f5bcb2616765c80565d919ed01e11c991794d4017f5beeafc769cc1bb": "straight5_boundary_model.json"
+  },
+  "certificates_sha256": "a660cfadf62525e90611528032e8f24ac7a92cf97f87599a2c04b72b46e2f065",
+  "checks": "independent exact shape congruence, full row replay, connected gluing, pentagon links including repeated quotient face labels",
+  "negative_scope": "specified finite quotient only"
+}

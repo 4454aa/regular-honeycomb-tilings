@@ -1,0 +1,53 @@
+
+== input/正堆砌块数谱研究/verify_euclidean16.py
+D4 triality, three center classes, common facet and infinite-order shift: PASS
+
+== result/check_angles.py
+PASS (3, 5, 3) C = K(r=Fraction(5, 4), s=Fraction(3, 4))
+PASS (5, 3, 4) C = K(r=Fraction(3, 2), s=Fraction(1, 2))
+PASS (5, 3, 5) C = K(r=Fraction(3, 2), s=Fraction(1, 1))
+PASS (5, 3, 3, 3) C = K(r=Fraction(2, 1), s=Fraction(1, 1))
+PASS (5, 3, 3, 4) C = K(r=Fraction(5, 1), s=Fraction(2, 1))
+PASS (5, 3, 3, 5) C = K(r=Fraction(6, 1), s=Fraction(3, 1))
+PASS simplex C, direction and contraction bounds
+
+== result/check_simplex.py
+PASS thresholds and absence of a second ancestor
+PASS pentagon: 8 corners x 5 sites
+PASS five-step reset: 32 corners x 5 steps
+
+== result/replay45.py
+PASS n=11 R=6 core=597 bars=340 covered=3740
+PASS n=13 R=6 core=597 bars=340 covered=4420
+PASS n=14 R=6 core=597 bars=340 covered=4760
+PASS n=6 R=6 core=597 bars=341 covered=2046
+
+== result/check_period.py
+PASS q=5,7,...,101: four bars, 16 vertex links of weight q each
+
+== result/check_period.py result/period7.json
+PASS q = 7
+
+== result/audit.py
+n 8 old shape 580 faces 40 PASS
+n 9 old shape 3344 faces 180 PASS
+n 1 replayed 1 bar ID 1 lower bound incl. bar 1
+n 2 replayed 1 bar ID 1 lower bound incl. bar 1
+n 3 replayed 2 bar ID 2 lower bound incl. bar 2
+n 4 replayed 5 bar ID 5 lower bound incl. bar 5
+n 5 replayed 16 bar ID 16 lower bound incl. bar 16
+n 6 replayed 30 bar ID 55 lower bound incl. bar 31
+n 7 replayed 55 bar ID 224 lower bound incl. bar 56
+n 8 replayed 1 bar ID 978 lower bound incl. bar 2
+n 9 replayed 1 bar ID 4507 lower bound incl. bar 2
+
+== result/legacy.py
+n = 11
+VERIFIED {'radius': 6, 'required_faces': 597, 'verified_tiles': 340, 'verified': True}
+n = 13
+VERIFIED {'radius': 6, 'required_faces': 597, 'verified_tiles': 340, 'verified': True}
+n = 14
+VERIFIED {'radius': 6, 'required_faces': 597, 'verified_tiles': 340, 'verified': True}
+n = 6
+VERIFIED {'radius': 6, 'required_faces': 597, 'verified_tiles': 341, 'verified': True}
+ALL REQUESTED CHECKS PASSED

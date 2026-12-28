@@ -1,0 +1,285 @@
+{
+  "schema": "h45-verification-v1",
+  "verified_certificates": 55,
+  "indices": [
+    1,
+    4,
+    5,
+    9,
+    17,
+    23,
+    24,
+    32,
+    34,
+    36,
+    37,
+    38,
+    42,
+    43,
+    50,
+    55,
+    57,
+    61,
+    62,
+    63,
+    64,
+    84,
+    86,
+    87,
+    92,
+    101,
+    103,
+    107,
+    108,
+    111,
+    127,
+    130,
+    131,
+    133,
+    136,
+    138,
+    145,
+    155,
+    160,
+    161,
+    167,
+    169,
+    170,
+    171,
+    176,
+    178,
+    180,
+    185,
+    194,
+    195,
+    210,
+    213,
+    215,
+    217,
+    218
+  ],
+  "model_digest": "aa0705ce73cded4cf6b4348721236141aa13212187d8eb05a58d176f402aaeef",
+  "certificates_sha256": "052f73f5d86afba94cd5165f2ffc88da15f4ae02c2c57e100a6a68fcef42b4f5",
+  "verified_covers": [
+    {
+      "coeff": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "faces": 140,
+      "vertices": 112,
+      "edges": 280,
+      "vertex_links": "all cycles of length 5",
+      "connected": true
+    },
+    {
+      "coeff": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "faces": 140,
+      "vertices": 112,
+      "edges": 280,
+      "vertex_links": "all cycles of length 5",
+      "connected": true
+    },
+    {
+      "coeff": [
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "faces": 140,
+      "vertices": 112,
+      "edges": 280,
+      "vertex_links": "all cycles of length 5",
+      "connected": true
+    },
+    {
+      "coeff": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "faces": 140,
+      "vertices": 112,
+      "edges": 280,
+      "vertex_links": "all cycles of length 5",
+      "connected": true
+    },
+    {
+      "coeff": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "faces": 140,
+      "vertices": 112,
+      "edges": 280,
+      "vertex_links": "all cycles of length 5",
+      "connected": true
+    },
+    {
+      "coeff": [
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "faces": 140,
+      "vertices": 112,
+      "edges": 280,
+      "vertex_links": "all cycles of length 5",
+      "connected": true
+    },
+    {
+      "coeff": [
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "faces": 140,
+      "vertices": 112,
+      "edges": 280,
+      "vertex_links": "all cycles of length 5",
+      "connected": true
+    },
+    {
+      "coeff": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "faces": 140,
+      "vertices": 112,
+      "edges": 280,
+      "vertex_links": "all cycles of length 5",
+      "connected": true
+    },
+    {
+      "coeff": [
+        0,
+        1,
+        0,
+        3,
+        6
+      ],
+      "faces": 140,
+      "vertices": 112,
+      "edges": 280,
+      "vertex_links": "all cycles of length 5",
+      "connected": true
+    },
+    {
+      "coeff": [
+        1,
+        1,
+        0,
+        3,
+        1
+      ],
+      "faces": 140,
+      "vertices": 112,
+      "edges": 280,
+      "vertex_links": "all cycles of length 5",
+      "connected": true
+    },
+    {
+      "coeff": [
+        0,
+        1,
+        0,
+        1,
+        2
+      ],
+      "faces": 140,
+      "vertices": 112,
+      "edges": 280,
+      "vertex_links": "all cycles of length 5",
+      "connected": true
+    },
+    {
+      "coeff": [
+        1,
+        1,
+        0,
+        2,
+        2
+      ],
+      "faces": 140,
+      "vertices": 112,
+      "edges": 280,
+      "vertex_links": "all cycles of length 5",
+      "connected": true
+    },
+    {
+      "coeff": [
+        1,
+        1,
+        0,
+        1,
+        2
+      ],
+      "faces": 140,
+      "vertices": 112,
+      "edges": 280,
+      "vertex_links": "all cycles of length 5",
+      "connected": true
+    },
+    {
+      "coeff": [
+        1,
+        1,
+        0,
+        2,
+        5
+      ],
+      "faces": 140,
+      "vertices": 112,
+      "edges": 280,
+      "vertex_links": "all cycles of length 5",
+      "connected": true
+    },
+    {
+      "coeff": [
+        1,
+        1,
+        2,
+        6,
+        4
+      ],
+      "faces": 140,
+      "vertices": 112,
+      "edges": 280,
+      "vertex_links": "all cycles of length 5",
+      "connected": true
+    }
+  ],
+  "checks": [
+    "independent word replay",
+    "complete placement row reconstruction",
+    "each face covered exactly once",
+    "all vertex links pentagons",
+    "cover connectedness",
+    "exact Lorentz word-shape congruence"
+  ],
+  "arithmetic": "integer and finite-field arithmetic; no floating-point geometry in this verifier",
+  "exact_enumeration_report": "exact_enumeration_verification_upto9.json"
+}

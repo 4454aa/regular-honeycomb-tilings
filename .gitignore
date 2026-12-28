@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+*.tmp
+*.webm
+*.mp4
+*.gif
+*.zip
+scratch/
+.cache/
+node_modules/
+
+# Archive of old exhaustive {4,5} search, preserved locally in original source ZIP.
+proof/compact/input/{4,5}密铺/

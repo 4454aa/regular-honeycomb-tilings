@@ -1,0 +1,6 @@
+d 3 compact hyperbolic ['353', '435', '534', '535'] Euclidean ['434']
+d 4 compact hyperbolic ['3335', '4335', '5333', '5334', '5335'] Euclidean ['3343', '3433', '4334']
+d 5 compact hyperbolic [] Euclidean ['43334']
+d 6 compact hyperbolic [] Euclidean ['433334']
+d 7 compact hyperbolic [] Euclidean ['4333334']
+PASS exact dual inequalities

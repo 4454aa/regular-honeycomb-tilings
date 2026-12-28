@@ -1,0 +1,21 @@
+PASS exceptional (3, 5) c= K(r=Fraction(0, 1), s=Fraction(1, 3)) first label 3
+PASS exceptional (5, 3) c= K(r=Fraction(0, 1), s=Fraction(1, 5)) first label 4
+PASS exceptional (3, 4, 3) c= K(r=Fraction(1, 2), s=Fraction(0, 1)) first label 4
+PASS exceptional (5, 3, 3) c= K(r=Fraction(1, 4), s=Fraction(1, 4)) first label 3
+PASS exceptional (3, 3, 5) c= K(r=Fraction(1, 8), s=Fraction(3, 8)) first label 3
+PASS simplex d= 3 label >= 6
+PASS simplex d= 4 label >= 6
+PASS simplex d= 5 label >= 5
+PASS simplex d= 6 label >= 5
+PASS simplex d= 7 label >= 5
+PASS simplex d= 8 label >= 5
+PASS simplex d= 9 label >= 5
+PASS simplex d= 10 label >= 5
+PASS simplex d= 11 label >= 5
+PASS simplex d= 12 label >= 5
+PASS orthoplex d= 3 label >= 4 strict
+PASS orthoplex d= 4 label >= 4 strict
+PASS orthoplex d= 5 label >= 3 equality
+PASS orthoplex d= 6 label >= 3 strict
+PASS orthoplex d= 7 label >= 3 strict
+PASS exact separation thresholds
