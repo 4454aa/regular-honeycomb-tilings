@@ -1,12 +1,26 @@
 <div align="center">
 
-# Regular honeycomb tilings by congruent connected cell unions
+# Tilings and Partitions of Regular Honeycombs
 
 [中文](README-zh.md) · [Interactive gallery](index.html) · [Compact proof](proof/compact/result/定理.md) · [Noncompact proof](proof/noncompact/非紧致全谱.md)
 
 ![Five-cell straight-chain tiling in {4,5}](2d/h-4-5/n05/preview.svg)
 
 </div>
+
+This repository explores how the cells of a regular tessellation can be grouped into connected, congruent regions. It covers spherical, Euclidean, and hyperbolic geometries, with constructions, proofs, visualizations, and verification scripts.
+
+## Two complementary problems
+
+| Finite-brick tilings | Finite congruent partitions |
+|---|---|
+| Each brick consists of exactly **n cells**; congruent bricks tile the entire space. | The entire space is divided into exactly **n regions**, each a connected whole-cell union. |
+| [Original interactive gallery](index.html) | [New interactive partition gallery](partitions/index.html) |
+| [![Five-cell tiling](2d/h-4-5/n05/preview.svg)](index.html) | [![Seven-part partition](partitions/hyperbolic/2d/h-4-5/preview.svg)](partitions/index.html#hyperbolic/2d/h-4-5) |
+
+**Finite congruent partitions:** [complete spectrum & proofs](partitions/README.md) · [spherical, Euclidean and hyperbolic gallery](partitions/index.html). In particular, spherical spectra are all divisors of the number of cells; Euclidean planar spectra are finite and depend on the grid; hyperbolic planar spectra depend on the vertex valence; all positive integers occur in classical Euclidean and hyperbolic dimensions at least three.
+
+## Finite-brick tilings
 
 For a fixed regular face-to-face tessellation T, let S(T) consist of positive integers n for which a face-connected union of n whole cells tiles the space by congruent, grid-preserving images, without overlap in cell interiors. Reflections are allowed.
 

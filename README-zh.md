@@ -1,12 +1,28 @@
 <div align="center">
 
-# 正堆砌的连通单砖块数谱
+# 正堆砌的密铺与全等分割
 
 [English](README.md) · [交互图录](index.html) · [紧致证明](proof/compact/result/定理.md) · [非紧致证明](proof/noncompact/非紧致全谱.md)
 
 ![双曲方格 {4,5} 的五格直链](2d/h-4-5/n05/preview.svg)
 
 </div>
+
+本仓库研究如何将正堆砌的基本胞组合成连通且全等的区域，涵盖球面、欧氏与双曲几何，收录数学构造、证明、可视化及验证程序。
+
+## 两条研究主线
+
+| 有限砖块密铺 | 有限份全等分割 |
+|---|---|
+| 每块砖恰含 **n 个基本胞**，由全等连通砖块密铺整个空间。 | 整个空间恰分为 **n 个全等区域**，每个区域为完整胞的面连通并。 |
+| [原交互图录](index.html) | [新全等分割图录](partitions/index.html) |
+| [![五胞砖](2d/h-4-5/n05/preview.svg)](index.html) | [![七等分](partitions/hyperbolic/2d/h-4-5/preview.svg)](partitions/index.html#hyperbolic/2d/h-4-5) |
+
+**有限份全等分割：** [完整整数谱与证明](partitions/README-zh.md) · [球面、欧氏、双曲交互图录](partitions/index.html)。球面谱为总胞数的正因子，欧氏二维谱依格型而定，双曲二维谱由顶点价判定，经典欧氏和双曲三维以上为全部正整数。
+
+## 有限砖块密铺
+
+
 
 固定正堆砌 T，令 S(T) 为存在某个 n 个完整基本胞经余维一面连接而成的砖，并可用保格刚体全等像严格一重铺满空间的所有正整数 n 的集合。允许反射。
 
