@@ -30,6 +30,8 @@
 
 ## 可视化
 
+二维双曲图按旗室反射在固定圆盘内动态生成；不同颜色的可见投影面积不代表双曲面积。默认右侧对照同一个全等区域原型，左侧按照真实分割着色，二等分以半转中心取景。三维用完整真实胞或明确标注的有限真实面窗口。
+
 [高维经典分类和完整整数谱](higher-dimensional/README.md)。
 
 [打开交互图录](index.html)，可以选择格型、份数、区域、细格网与粗分界。球面全部有限因子、欧氏二维全部份数均有展示；双曲二维以通过数值窗口核验的典型构造为例。四维多胞体使用真实胞邻接图的投影，明确区分投影和原空间；三维立方格提供剖切和单份隔离，双曲三维区分精确周期路径证书与解析骨架示意。高维以完整分类、严格参数构造及证书为主，不用误导性的伪实体图。有限的视窗并非整个无穷区域。
@@ -65,6 +67,8 @@ python partitions/tools/build_spherical.py
 python partitions/tools/build_euclidean.py
 python partitions/tools/build_hyperbolic2.py
 python partitions/tools/build_hyperbolic3.py
+python partitions/tools/build_h344_partition_patch.py
+python partitions/tools/pack_seed_meshes.py
 python partitions/tools/build_catalog.py
 ```
 

@@ -30,7 +30,7 @@ This is an existence spectrum of sizes, not a classification of all finite-faced
 
 ## Low-dimensional examples
 
-Every preview has an accompanying geometric data file. Planar hyperbolic figures use the Poincaré disk with circular geodesics; 3D figures use the Klein model. Open the **[offline interactive gallery](index.html)** to rotate the 3D sample and select or isolate a congruent brick. Only dimensions 2 and 3 are visualized; higher dimensions remain in the proofs. Infinite-faced cells are represented by finite flag-chamber samples, not closed truncated bricks.
+Open the **[offline interactive gallery](index.html)** to pan the complete Euclidean planar tiling, move a hyperbolic tiling by a disk isometry inside the fixed Poincaré boundary, or rotate and isolate actual 3D cells in the Klein model. Hyperbolic planar brick groups are generated on demand from compact Coxeter or periodic-quotient parameters; gray background cells indicate numerical fallback without a claimed brick assignment. The 3D views offer transparency, cell-by-cell colors and an exploded view for inspecting each brick; a separate reference-cell option shows its true faces. Infinite-faced cells are displayed as finite true-face windows in 3D (flag-chamber samples in 2D), not as closed bounded cells. The finite-partition gallery has matching interactive controls. Higher dimensions remain in the proofs.
 
 ### 2D
 
@@ -91,6 +91,9 @@ Use Python 3.10+ and install NumPy and SymPy. The proof files and input certific
 python -B tools/verify_bundle.py
 python -B tools/build_visualizations.py
 python -B tools/build_h45_catalog.py
+python -B tools/compact_hyperbolic_runtime.py
+python -B tools/rebuild_3d_cells.py
+python -B tools/pack_3d_geometry.py
 python -B tools/build_gallery.py
 python -B tools/build_readmes.py
 ```

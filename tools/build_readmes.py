@@ -10,6 +10,9 @@ Use Python 3.10+ and install NumPy and SymPy. The proof files and input certific
 python -B tools/verify_bundle.py
 python -B tools/build_visualizations.py
 python -B tools/build_h45_catalog.py
+python -B tools/compact_hyperbolic_runtime.py
+python -B tools/rebuild_3d_cells.py
+python -B tools/pack_3d_geometry.py
 python -B tools/build_gallery.py
 python -B tools/build_readmes.py
 ```
@@ -34,7 +37,7 @@ This is an existence spectrum of sizes, not a classification of all finite-faced
 
 ## Low-dimensional examples
 
-Every preview has an accompanying geometric data file. Planar hyperbolic figures use the Poincaré disk with circular geodesics; 3D figures use the Klein model. Open the **[offline interactive gallery](index.html)** to rotate the 3D sample and select or isolate a congruent brick. Only dimensions 2 and 3 are visualized; higher dimensions remain in the proofs. Infinite-faced cells are represented by finite flag-chamber samples, not closed truncated bricks.
+Open the **[offline interactive gallery](index.html)** to pan the complete Euclidean planar tiling, move a hyperbolic tiling by a disk isometry inside the fixed Poincaré boundary, or rotate and isolate actual 3D cells in the Klein model. Hyperbolic planar brick groups are generated on demand from compact Coxeter or periodic-quotient parameters; gray background cells indicate numerical fallback without a claimed brick assignment. The 3D views offer transparency, cell-by-cell colors and an exploded view for inspecting each brick; a separate reference-cell option shows its true faces. Infinite-faced cells are displayed as finite true-face windows in 3D (flag-chamber samples in 2D), not as closed bounded cells. The finite-partition gallery has matching interactive controls. Higher dimensions remain in the proofs.
 '''
 header_zh='''<div align="center">
 
@@ -54,7 +57,7 @@ header_zh='''<div align="center">
 
 ## 低维构造图录
 
-点击 **[离线交互图录](index.html)**，可选择整砖查看、旋转三维图形、缩放并独立观察单砖。每个 SVG 左侧是铺砌的有限局部，右侧是单砖；完整几何数据也可下载。二维双曲图采用 Poincaré 圆盘及真实测地圆弧，三维采用 Klein 球。只展示二维及三维，高维保留证明。无限面胞用有限旗室片段示意，不将示意截断声称为完整胞。
+点击 **[离线交互图录](index.html)**：欧氏二维密铺根据视口动态生成，可自由平移缩放；双曲二维固定 Poincaré 圆盘，拖曳通过双曲等距变换移动内部图形，按视域动态生成真实全等砖，数值精度不足的远端只显示灰色而不主张归组。三维 Klein 模型按实际多边形面绘制，可旋转、调整透明度、独立检查基本胞或将单砖的各胞分色分解。无限面胞仅展示有限真实面窗口（三维）或旗室片段（二维），不会伪装成闭合有界胞。有限份全等分割图录同样支持交互操作。高维保留证明。
 '''
 def table(lang):
     parts=[]

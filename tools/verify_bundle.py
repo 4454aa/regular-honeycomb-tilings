@@ -29,6 +29,11 @@ for s in ('classes','bounds','realize'):run(proof/'noncompact'/f'{s}.py')
 idx=json.loads((root/'catalog.json').read_text(encoding='utf-8')); assert len(idx)>=151 and len({x['slug'] for x in idx})==len(idx)
 for x in idx:
     p=root/x['slug']; d=json.loads((p/'geometry.json').read_text(encoding='utf-8')); ET.parse(p/'preview.svg'); assert (p/'geometry.js').read_text(encoding='utf-8') == 'window.__GEOMETRY__='+(p/'geometry.json').read_text(encoding='utf-8')+';'; assert (p/'demo.html').exists()
+    if d.get('geometry_format')=='indexed-faces-v1':
+        V=d['vertex_pool']
+        for c in d['cells']:
+            c['polys']=[[V[i] for i in f] for f in c['f']]
+            if 'cf' in c:c['canonical_polys']=[[V[i] for i in f] for f in c['cf']]
     by=defaultdict(list)
     for c in d['cells']:
         by[c['tile']].append(c)

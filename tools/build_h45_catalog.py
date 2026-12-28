@@ -28,7 +28,7 @@ def normalized(transforms):
     L/=math.sqrt(L[0]**2-np.dot(L[1:],L[1:]))
     B=phi_m((L[1]+1j*L[2])/(L[0]+1))
     return [poly(mmul(B,T)) for T in transforms]
-def build_patch(depth=9):
+def build_patch(depth=11):
     cells=[(I,(),0)];lookup={ckey(I):0}
     for T,w,d in cells:
         if d==depth:continue
@@ -37,7 +37,7 @@ def build_patch(depth=9):
             if k not in lookup:lookup[k]=len(cells);cells.append((S,w+(i,),d+1))
     nbs=[[lookup.get(ckey(mmul(T,G))) for G in g] for T,_,_ in cells]
     return cells,nbs
-def groups(cert,model,cells,nbs):
+def groups(cert,model,cells,nbs,core_depth=5):
     p=model['prime']; table=model['frame_next_base']
     vol=[sum(a*b[e] for a,b in zip(cert['cover_coeff_projective'],model['edge_basis']))%p for e in range(model['num_edges'])]
     def walk(w,f=0,s=0):
@@ -65,7 +65,7 @@ def groups(cert,model,cells,nbs):
             if (e,s if sg==1 else (s-vol[e])%p) in edges:parent[find(i)]=find(j)
     comps=collections.defaultdict(list)
     for i in range(len(cells)):comps[find(i)].append(i)
-    core={i for i,(_,_,d) in enumerate(cells) if d<=3}
+    core={i for i,(_,_,d) in enumerate(cells) if d<=core_depth}
     keep=[v for v in comps.values() if core.intersection(v)]
     assert all(len(v)==cert['n'] for v in keep),(cert['legacy_index'],[len(v) for v in keep])
     assert core<=set(sum(keep,[]))
@@ -105,8 +105,19 @@ def main():
         wanted=min(4,len(cc))
         selected=[cc[int(i)] for i in np.linspace(0,len(cc)-1,wanted)]
         for c in selected:
-            d=groups(c,models[c['model_digest']],cells,nbs)
-            row=out(f'2d/h-4-5/periodic-n{n:02d}-{c["legacy_index"]:03d}',d)
+            for level in (5,4,3):
+                try:
+                    d=groups(c,models[c['model_digest']],cells,nbs,core_depth=level)
+                    break
+                except AssertionError:
+                    if level==3:raise
+                    print('retry periodic', c['legacy_index'], level,flush=True)
+            slug=f'2d/h-4-5/periodic-n{n:02d}-{c["legacy_index"]:03d}'
+            row=out(slug,d)
+            row['core']=d['core']
+            row['display_depth']=level
+            f=ROOT/slug/'geometry.json'
+            f.with_suffix('.js').write_text('window.__GEOMETRY__='+f.read_text('utf-8')+';\n',encoding='utf-8')
             row['certificate_index']=c['legacy_index'];idx.append(row)
     (ROOT/'catalog.json').write_text(json.dumps(idx,ensure_ascii=False,indent=2),encoding='utf-8')
     print('periodic count',sum('/periodic-' in x['slug'] for x in idx),'shape count',len(certs),flush=True)

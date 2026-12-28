@@ -63,6 +63,8 @@ python partitions/tools/build_spherical.py
 python partitions/tools/build_euclidean.py
 python partitions/tools/build_hyperbolic2.py
 python partitions/tools/build_hyperbolic3.py
+python partitions/tools/build_h344_partition_patch.py
+python partitions/tools/pack_seed_meshes.py
 python partitions/tools/build_catalog.py
 ```
 

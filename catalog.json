@@ -186,7 +186,9 @@
     "n": 2,
     "tiles": 15,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 22,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-3-7/n03",
@@ -195,7 +197,9 @@
     "n": 3,
     "tiles": 13,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 22,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-3-7/n04",
@@ -204,7 +208,9 @@
     "n": 4,
     "tiles": 12,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 22,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-3-7/n05",
@@ -213,7 +219,9 @@
     "n": 5,
     "tiles": 12,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 22,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-3-7/n06",
@@ -222,151 +230,185 @@
     "n": 6,
     "tiles": 12,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 22,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-4-5/n02",
     "name": "{4,5}",
     "dimension": 2,
     "n": 2,
-    "tiles": 77,
+    "tiles": 32,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 45,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-4-5/n03",
     "name": "{4,5}",
     "dimension": 2,
     "n": 3,
-    "tiles": 68,
+    "tiles": 29,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 45,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-4-5/n04",
     "name": "{4,5}",
     "dimension": 2,
     "n": 4,
-    "tiles": 65,
+    "tiles": 28,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 45,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-4-5/n05",
     "name": "{4,5}",
     "dimension": 2,
     "n": 5,
-    "tiles": 64,
+    "tiles": 28,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 45,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-4-5/n06",
     "name": "{4,5}",
     "dimension": 2,
     "n": 6,
-    "tiles": 64,
+    "tiles": 28,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 45,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-4-5/n07",
     "name": "{4,5}",
     "dimension": 2,
     "n": 7,
-    "tiles": 64,
+    "tiles": 28,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 45,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-4-5/n08",
     "name": "{4,5}",
     "dimension": 2,
     "n": 8,
-    "tiles": 64,
+    "tiles": 28,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 45,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-5-4/n02",
     "name": "{5,4}",
     "dimension": 2,
     "n": 2,
-    "tiles": 45,
+    "tiles": 16,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 21,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-5-4/n03",
     "name": "{5,4}",
     "dimension": 2,
     "n": 3,
-    "tiles": 41,
+    "tiles": 15,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 21,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-5-4/n04",
     "name": "{5,4}",
     "dimension": 2,
     "n": 4,
-    "tiles": 40,
+    "tiles": 15,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 21,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-5-4/n05",
     "name": "{5,4}",
     "dimension": 2,
     "n": 5,
-    "tiles": 40,
+    "tiles": 15,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 21,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-5-4/n06",
     "name": "{5,4}",
     "dimension": 2,
     "n": 6,
-    "tiles": 40,
+    "tiles": 15,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 21,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-6-4/n02",
     "name": "{6,4}",
     "dimension": 2,
     "n": 2,
-    "tiles": 96,
+    "tiles": 25,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 31,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-6-4/n03",
     "name": "{6,4}",
     "dimension": 2,
     "n": 3,
-    "tiles": 91,
+    "tiles": 24,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 31,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-6-4/n04",
     "name": "{6,4}",
     "dimension": 2,
     "n": 4,
-    "tiles": 90,
+    "tiles": 24,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 31,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-6-4/n05",
     "name": "{6,4}",
     "dimension": 2,
     "n": 5,
-    "tiles": 90,
+    "tiles": 24,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 31,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-6-4/n06",
@@ -375,52 +417,64 @@
     "n": 6,
     "tiles": 6,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 7,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-7-3/n02",
     "name": "{7,3}",
     "dimension": 2,
     "n": 2,
-    "tiles": 63,
+    "tiles": 22,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 29,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-7-3/n03",
     "name": "{7,3}",
     "dimension": 2,
     "n": 3,
-    "tiles": 57,
+    "tiles": 21,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 29,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-7-3/n04",
     "name": "{7,3}",
     "dimension": 2,
     "n": 4,
-    "tiles": 56,
+    "tiles": 21,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 29,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-7-3/n05",
     "name": "{7,3}",
     "dimension": 2,
     "n": 5,
-    "tiles": 56,
+    "tiles": 21,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 29,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-7-3/n06",
     "name": "{7,3}",
     "dimension": 2,
     "n": 6,
-    "tiles": 56,
+    "tiles": 21,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 29,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-3-inf/n02",
@@ -429,7 +483,9 @@
     "n": 2,
     "tiles": 15,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 22,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-3-inf/n03",
@@ -438,7 +494,9 @@
     "n": 3,
     "tiles": 13,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 22,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-3-inf/n04",
@@ -447,7 +505,9 @@
     "n": 4,
     "tiles": 12,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 22,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-3-inf/n05",
@@ -456,7 +516,9 @@
     "n": 5,
     "tiles": 12,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 22,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-3-inf/n06",
@@ -465,7 +527,9 @@
     "n": 6,
     "tiles": 12,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 22,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-4-inf/n02",
@@ -474,7 +538,9 @@
     "n": 2,
     "tiles": 40,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 53,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-4-inf/n03",
@@ -483,7 +549,9 @@
     "n": 3,
     "tiles": 37,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 53,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-4-inf/n04",
@@ -492,7 +560,9 @@
     "n": 4,
     "tiles": 36,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 53,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-4-inf/n05",
@@ -501,7 +571,9 @@
     "n": 5,
     "tiles": 36,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 53,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-4-inf/n06",
@@ -510,52 +582,64 @@
     "n": 6,
     "tiles": 12,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 17,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-5-inf/n02",
     "name": "{5,∞}",
     "dimension": 2,
     "n": 2,
-    "tiles": 85,
+    "tiles": 21,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 26,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-5-inf/n03",
     "name": "{5,∞}",
     "dimension": 2,
     "n": 3,
-    "tiles": 81,
+    "tiles": 20,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 26,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-5-inf/n04",
     "name": "{5,∞}",
     "dimension": 2,
     "n": 4,
-    "tiles": 80,
+    "tiles": 20,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 26,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-5-inf/n05",
     "name": "{5,∞}",
     "dimension": 2,
     "n": 5,
-    "tiles": 80,
+    "tiles": 20,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 26,
+    "runtime": "radial"
   },
   {
     "slug": "2d/h-5-inf/n06",
     "name": "{5,∞}",
     "dimension": 2,
     "n": 6,
-    "tiles": 80,
+    "tiles": 20,
     "partial": false,
-    "method": "Radial construction"
+    "method": "Radial construction",
+    "core": 26,
+    "runtime": "radial"
   },
   {
     "slug": "3d/h-3-5-3/n02",
@@ -1195,7 +1279,9 @@
     "tiles": 32,
     "partial": false,
     "method": "Compact quotient #1",
-    "certificate_index": 1
+    "core": 45,
+    "certificate_index": 1,
+    "runtime": "periodic"
   },
   {
     "slug": "2d/h-4-5/periodic-n03-001",
@@ -1205,7 +1291,9 @@
     "tiles": 27,
     "partial": false,
     "method": "Compact quotient #1",
-    "certificate_index": 1
+    "core": 45,
+    "certificate_index": 1,
+    "runtime": "periodic"
   },
   {
     "slug": "2d/h-4-5/periodic-n03-002",
@@ -1215,7 +1303,9 @@
     "tiles": 28,
     "partial": false,
     "method": "Compact quotient #2",
-    "certificate_index": 2
+    "core": 45,
+    "certificate_index": 2,
+    "runtime": "periodic"
   },
   {
     "slug": "2d/h-4-5/periodic-n04-001",
@@ -1225,7 +1315,9 @@
     "tiles": 23,
     "partial": false,
     "method": "Compact quotient #1",
-    "certificate_index": 1
+    "core": 45,
+    "certificate_index": 1,
+    "runtime": "periodic"
   },
   {
     "slug": "2d/h-4-5/periodic-n04-002",
@@ -1235,7 +1327,9 @@
     "tiles": 23,
     "partial": false,
     "method": "Compact quotient #2",
-    "certificate_index": 2
+    "core": 45,
+    "certificate_index": 2,
+    "runtime": "periodic"
   },
   {
     "slug": "2d/h-4-5/periodic-n04-003",
@@ -1245,7 +1339,9 @@
     "tiles": 24,
     "partial": false,
     "method": "Compact quotient #3",
-    "certificate_index": 3
+    "core": 45,
+    "certificate_index": 3,
+    "runtime": "periodic"
   },
   {
     "slug": "2d/h-4-5/periodic-n04-005",
@@ -1255,7 +1351,9 @@
     "tiles": 23,
     "partial": false,
     "method": "Compact quotient #5",
-    "certificate_index": 5
+    "core": 45,
+    "certificate_index": 5,
+    "runtime": "periodic"
   },
   {
     "slug": "2d/h-4-5/periodic-n05-001",
@@ -1265,7 +1363,9 @@
     "tiles": 23,
     "partial": false,
     "method": "Compact quotient #1",
-    "certificate_index": 1
+    "core": 45,
+    "certificate_index": 1,
+    "runtime": "periodic"
   },
   {
     "slug": "2d/h-4-5/periodic-n05-006",
@@ -1275,7 +1375,9 @@
     "tiles": 23,
     "partial": false,
     "method": "Compact quotient #6",
-    "certificate_index": 6
+    "core": 45,
+    "certificate_index": 6,
+    "runtime": "periodic"
   },
   {
     "slug": "2d/h-4-5/periodic-n05-011",
@@ -1285,7 +1387,9 @@
     "tiles": 19,
     "partial": false,
     "method": "Compact quotient #11",
-    "certificate_index": 11
+    "core": 45,
+    "certificate_index": 11,
+    "runtime": "periodic"
   },
   {
     "slug": "2d/h-4-5/periodic-n05-016",
@@ -1295,7 +1399,9 @@
     "tiles": 22,
     "partial": false,
     "method": "Compact quotient #16",
-    "certificate_index": 16
+    "core": 45,
+    "certificate_index": 16,
+    "runtime": "periodic"
   },
   {
     "slug": "2d/h-4-5/periodic-n06-003",
@@ -1305,7 +1411,9 @@
     "tiles": 20,
     "partial": false,
     "method": "Compact quotient #3",
-    "certificate_index": 3
+    "core": 45,
+    "certificate_index": 3,
+    "runtime": "periodic"
   },
   {
     "slug": "2d/h-4-5/periodic-n06-016",
@@ -1315,7 +1423,9 @@
     "tiles": 20,
     "partial": false,
     "method": "Compact quotient #16",
-    "certificate_index": 16
+    "core": 45,
+    "certificate_index": 16,
+    "runtime": "periodic"
   },
   {
     "slug": "2d/h-4-5/periodic-n06-034",
@@ -1325,7 +1435,9 @@
     "tiles": 24,
     "partial": false,
     "method": "Compact quotient #34",
-    "certificate_index": 34
+    "core": 45,
+    "certificate_index": 34,
+    "runtime": "periodic"
   },
   {
     "slug": "2d/h-4-5/periodic-n06-051",
@@ -1335,7 +1447,9 @@
     "tiles": 21,
     "partial": false,
     "method": "Compact quotient #51",
-    "certificate_index": 51
+    "core": 45,
+    "certificate_index": 51,
+    "runtime": "periodic"
   },
   {
     "slug": "2d/h-4-5/periodic-n07-001",
@@ -1345,7 +1459,9 @@
     "tiles": 19,
     "partial": false,
     "method": "Compact quotient #1",
-    "certificate_index": 1
+    "core": 45,
+    "certificate_index": 1,
+    "runtime": "periodic"
   },
   {
     "slug": "2d/h-4-5/periodic-n07-062",
@@ -1355,7 +1471,9 @@
     "tiles": 21,
     "partial": false,
     "method": "Compact quotient #62",
-    "certificate_index": 62
+    "core": 45,
+    "certificate_index": 62,
+    "runtime": "periodic"
   },
   {
     "slug": "2d/h-4-5/periodic-n07-145",
@@ -1365,7 +1483,9 @@
     "tiles": 21,
     "partial": false,
     "method": "Compact quotient #145",
-    "certificate_index": 145
+    "core": 45,
+    "certificate_index": 145,
+    "runtime": "periodic"
   },
   {
     "slug": "2d/h-4-5/periodic-n07-218",
@@ -1375,6 +1495,8 @@
     "tiles": 20,
     "partial": false,
     "method": "Compact quotient #218",
-    "certificate_index": 218
+    "core": 45,
+    "certificate_index": 218,
+    "runtime": "periodic"
   }
 ]
