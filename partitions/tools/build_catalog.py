@@ -94,7 +94,20 @@ def svg(d,c):
             for _,i,pts in sorted(rows,key=lambda a:a[0]):stroke(pts,col(i,n),'#41525a',.48,True)
             O.append('</g>')
         elif kind=='paths' and c.get('seed_cells'):
-            faces=sample_faces(c);P=[p for _,f in faces for p in f];pp=project(P);j=0;rows=[]
+            faces=sample_faces(c);poincare=d['schlafli'] in ('{3,5,3}','{4,3,5}','{5,3,4}','{5,3,5}')
+            if poincare:
+                def curve(f):
+                    a=np.asarray(f);b=np.roll(a,-1,axis=0)
+                    k=(a[:,None,:]+(b-a)[:,None,:]*np.arange(5)[None,:,None]/5).reshape(-1,3)
+                    return k/(1+np.sqrt(np.maximum(0,1-(k*k).sum(axis=1))))[:,None]
+                faces=[(i,curve(f)) for i,f in faces]
+                P=np.array([p for _,f in faces for p in f])
+                u=.8*P[:,0]-.6*P[:,2];z=.6*P[:,0]+.8*P[:,2];v=.94*P[:,1]-.342*z;z=.342*P[:,1]+.94*z
+                pp=np.c_[190+174*u,190-174*v,z]
+                O.append('<circle cx="190" cy="190" r="174" fill="#eef3f5" stroke="#526b78" stroke-width="1.2"/>')
+            else:
+                P=[p for _,f in faces for p in f];pp=project(P)
+            j=0;rows=[]
             for i,f in faces:rows.append((float(pp[j:j+len(f),2].mean()),i,pp[j:j+len(f),:2]));j+=len(f)
             O.append('<g fill-opacity=".45" stroke-opacity=".65">')
             for _,i,pts in sorted(rows,key=lambda a:a[0]):stroke(pts,col(i,n),'#41525a',.46,True)

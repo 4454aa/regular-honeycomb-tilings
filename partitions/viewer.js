@@ -9,7 +9,7 @@ function resetView(){ax=.35;ay=-.6;planePan=[0,0];planeZoom=1.50;diskPose=[{a:[1
 function canonicalData(){return caze?.runtime?.canonical||caze?.canonical}
 function standard(){return data?.kind==='disk'&&!!canonicalData()&&$('canonical').checked}
 let runtimeStatus=[null,null];
-function updateCompare(){let enabled=data.kind==='disk'&&!!canonicalData();$('canonicalCtl').hidden=!enabled;$('diskNote').hidden=data.kind!=='disk';$('compareTitle').textContent=standard()?'Standardized prototype / 标准化原型窗':'Selected region / 单份原位置';if(data.kind!=='disk')$('compareTitle').textContent='Selected region / 单份区域';
+function updateCompare(){$('context3Ctl').hidden=!(data.kind==='paths'&&Poincare3.isCompact(data.schlafli));let enabled=data.kind==='disk'&&!!canonicalData();$('canonicalCtl').hidden=!enabled;$('diskNote').hidden=data.kind!=='disk';$('compareTitle').textContent=standard()?'Standardized prototype / 标准化原型窗':'Selected region / 单份原位置';if(data.kind!=='disk')$('compareTitle').textContent='Selected region / 单份区域';
  if(data.kind==='paths'){
    $('allTitle').textContent=caze.patch_runtime?'Complete local cell patch / 完整局部胞图':$('spine').checked?'Fermi spine diagram / Fermi 螺旋示意':'Certified seed-cell sample / 种子胞有限样本';
    $('compareTitle').textContent=caze.patch_runtime&&$('prototype3').checked?'Same T-orbit prototype / 同源原型对照':$('spine').checked?'Selected spine / 所选螺旋':'Selected finite sample / 所选有限样本'
@@ -147,6 +147,13 @@ function seedCells(v,iso,sourceCells=caze.seed_cells,prototype=false){
  let transform=p=>p;
  if(iso){let centers=all.map(c=>{let v=c.polys.flat();return times(v.reduce(add),1/v.length)}),u=centers.sort((a,b)=>Math.hypot(...a)-Math.hypot(...b))[0],l2=dot(u,u);
   if(l2>1e-10&&l2<1-1e-12){let g=1/Math.sqrt(1-l2);transform=p=>times(add(p,times(u,((g-1)*dot(p,u)/l2)-g)),1/(g*(1-dot(p,u))))}}
+ if(Poincare3.isCompact(data.schlafli)){
+   ctx.save();ctx.beginPath();ctx.arc(w/2,h/2,k,0,Math.PI*2);ctx.fillStyle='#eef3f5';ctx.fill();ctx.clip();
+   const records=all.flatMap(cell=>cell.polys.map(f=>({raw:iso?f.map(transform):f,color:color(prototype?sel:cell.region,n),alpha:$('opacity').checked?.58:1,edge:'#31444d',edgeAlpha:.75})));
+   if(!iso&&$('context3').checked)for(const raw of Poincare3.contextFaces(sourceCells))records.push({raw,color:'#b6c4cd',alpha:0,edge:'#778f9c',edgeAlpha:.14});
+   Poincare3.draw(ctx,records,rotation,p=>[w/2+k*p[0],h/2-k*p[1]],w,h,true,$('grid').checked);
+   ctx.restore();ctx.beginPath();ctx.arc(w/2,h/2,k,0,Math.PI*2);ctx.strokeStyle='#7d8b94';ctx.lineWidth=1;ctx.stroke();return;
+ }
  const pp=flat.map(transform).map(rotation).map(p=>[w/2+k*p[0],h/2-k*p[1],p[2]]);let j=0,polys=[];
  ctx.beginPath();ctx.arc(w/2,h/2,k,0,Math.PI*2);ctx.strokeStyle='#7d8b94';ctx.lineWidth=1;ctx.stroke();
  for(let cell of all)for(let f of cell.polys){let p=pp.slice(j,j+f.length);j+=f.length;if(!iso||cell.region===(prototype?0:sel))polys.push({i:prototype?sel:cell.region,p,z:p.reduce((s,v)=>s+v[2],0)/p.length})}
@@ -175,7 +182,7 @@ function draw(){
  }else if(!($('spineCtl').hidden)&&$('spine').checked)fermiGuide(v,iso);else if(caze.seed_cells?.length)seedCells(v,iso);else paths(v,iso)}
  const notice=$('coverageNotice');notice.hidden=data.kind!=='paths';if(!notice.hidden){
    if(caze.patch_runtime)notice.textContent='展示范围 / Extent of rendering：当前图形是经等变图距离规则填充的完整有限邻接球，并非无限双曲空间的全部；不同颜色的局部可见胞数不必相等。 / The displayed finite adjacency ball is fully colored, not the entire infinite partition.';
-   else if(caze.parameters?.fermi_radius)notice.textContent='展示限制 / Visualization limitation：图中仅展示各份区域的 Fermi 螺旋种子及其相交的有限个基本胞（丝带状部分），不是完整的全等分割。证明中的等变图距离扩展会把剩余所有胞分配给这些连通种子，从而铺满双曲空间；此扩展尚未在本图中生成，故大片空白为未绘制区域。 / Only finite samples of the helical seed cells are shown. The equivariant graph-distance extension fills the remaining cells in the proof, but is not rendered here.';
+   else if(caze.parameters?.fermi_radius)notice.textContent='展示限制 / Visualization limitation：图中仅展示各份区域的 Fermi 螺旋种子及其相交的有限个基本胞（丝带状部分），不是完整的全等分割。证明中的等变图距离扩展会把剩余所有胞分配给这些连通种子，从而铺满双曲空间；此扩展尚未在本图中生成；灰色线框为反射生成的未归组背景胞，空白为未绘制区域。 / Only finite samples of the helical seed cells are shown. The equivariant graph-distance extension fills the remaining cells in the proof, but is not rendered here.';
    else notice.textContent='展示限制 / Visualization limitation：仅展示经核验的连通种子胞、邻胞或无限面胞的有限真实面窗口；等变图距离扩展后才得到整个空间的全等分割，剩余胞未在本图中生成。 / This is a finite seed-cell sample, not the entire partition. The remaining cells are assigned by the equivariant graph-distance extension in the proof.';
  }
  updateCompare();$('regionNumber').textContent=(sel+1)+' / '+n;
@@ -189,12 +196,12 @@ function draw(){
  if(data.kind==='paths'){
  if(caze.patch_runtime){let rt=caze.patch_runtime,local=rt.cells.filter(x=>x[3]<=+$('patchDepth').value),counts=Array(n).fill(0);local.forEach(x=>counts[x[0]]++);
     lines.push('Complete local adjacency ball: depth '+$('patchDepth').value+'; cells '+local.length+'; regional counts '+counts.join(' / ')+'.','Exact quotient BFS visited '+rt.visited_quotient_orbits+' T-orbits; maximum seed distance '+rt.max_seed_distance+'. For all cells, color(T x)=color(x)+1 mod '+n+'.','Right prototype is the same finite color-0 subset recolored for the selected T^i copy (not necessarily the region portion lying inside the left window).');
- }else lines.push(caze.sample+(caze.seed_cells?' Displayed seed cells (complete or face-window): '+caze.seed_cells.length+'. This is not a filled local tessellation. The isolated sample is recentered by a Klein-model hyperbolic isometry.':''),$('spine').checked?'Fermi guide uses an unwrapped cylindrical diagram; it is not an actual cell projection. Axial translation T sends each colored spine to the next.':'');
+ }else lines.push(caze.sample+(caze.seed_cells?' Displayed seed cells (complete or face-window): '+caze.seed_cells.length+'. This is not a filled local tessellation. The isolated sample is recentered by a hyperbolic isometry; compact cases are drawn in the Poincaré ball.':''),$('spine').checked?'Fermi guide uses an unwrapped cylindrical diagram; it is not an actual cell projection. Axial translation T sends each colored spine to the next.':'');
 }
  if(data.kind==='voxels')lines.push('Periodic voxel seed and equivariant graph-distance fill. Change the slice to expose interior regions.');
  $('meta').textContent=lines.join('\n');
 }
-$('parts').onchange=change;$('region').onchange=()=>{sel=+$('region').value;legend();draw()};$('filter').onchange=list;for(let id of ['grid','boundary','isolate','w','zslice','opacity','patchDepth','prototype3','spine'])$(id).oninput=draw;$('reset').onclick=()=>{resetView();draw()};$('canonical').onchange=()=>{diskPose[1]={a:[1,0],b:[0,0]};draw()};
+$('parts').onchange=change;$('region').onchange=()=>{sel=+$('region').value;legend();draw()};$('filter').onchange=list;for(let id of ['grid','boundary','isolate','w','zslice','opacity','patchDepth','prototype3','spine','context3'])$(id).oninput=draw;$('reset').onclick=()=>{resetView();draw()};$('canonical').onchange=()=>{diskPose[1]={a:[1,0],b:[0,0]};draw()};
 let framePending=false;function motionDraw(){if(!framePending){framePending=true;requestAnimationFrame(()=>{framePending=false;draw()})}}
 for(const id of ['all','one']){let c=$(id),pos=e=>{let r=c.getBoundingClientRect();return [(e.clientX-r.left-r.width/2)/(.46*r.width),(r.top+r.height/2-e.clientY)/(.46*r.width)]};c.onpointerdown=e=>{if(!data)return;c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,pos(e)]};c.onpointermove=e=>{if(!drag)return;let r=c.getBoundingClientRect(),dx=e.clientX-drag[0],dy=e.clientY-drag[1],p=pos(e);if(data.kind==='disk')diskMove(drag[2],p,id==='one'?1:0);else if(data.kind==='plane'){let b=Math.max(0,.46*planeZoom-.5);planePan=[Math.max(-b,Math.min(b,planePan[0]+dx/r.width)),Math.max(-b,Math.min(b,planePan[1]+dy/r.height))]}else{ay+=dx*.008;ax+=dy*.008}drag=[e.clientX,e.clientY,p];motionDraw()};c.onpointerup=c.onpointercancel=()=>{drag=null};c.addEventListener('wheel',e=>{if(!data||data.kind!=='plane')return;e.preventDefault();planeZoom=Math.min(5,Math.max(1.09,planeZoom*Math.exp(-e.deltaY*.001)));let b=Math.max(0,.46*planeZoom-.5);planePan=planePan.map(x=>Math.max(-b,Math.min(b,x)));draw()},{passive:false})}
 window.addEventListener('resize',draw);list();const first=catalog.find(a=>a.slug===decodeURIComponent(location.hash.slice(1)))||catalog.find(a=>a.schlafli==='{4,5}'&&a.curvature==='hyperbolic')||catalog[0];if(first)load(first);

@@ -91,12 +91,18 @@ def shaded_svg(d):
     R=np.array([[math.cos(th),0,math.sin(th)],[0,1,0],[-math.sin(th),0,math.cos(th)]])
     Q=np.array([[1,0,0],[0,math.cos(ph),-math.sin(ph)],[0,math.sin(ph),math.cos(ph)]])
     M=Q@R
+    poincare=d['hyperbolic'] and d['name'] in ('{3,5,3}','{4,3,5}','{5,3,4}','{5,3,5}')
+    def curve(f):
+        if not poincare:return np.asarray(f)
+        a=np.asarray(f);b=np.roll(a,-1,axis=0)
+        k=(a[:,None,:]+(b-a)[:,None,:]*np.arange(6)[None,:,None]/6).reshape(-1,3)
+        return k/(1+np.sqrt(np.maximum(0,1-(k*k).sum(axis=1))))[:,None]
     def panel(cells,box,whole):
         x,y,bw,bh=box; rows=[]
         for i,col,faces in cells:
             for f in faces:
-                a=np.asarray(f)@M.T
-                norm_=np.cross(a[1]-a[0],a[2]-a[0]); nrm=np.linalg.norm(norm_)
+                a=curve(f)@M.T
+                step=6 if poincare else 1; norm_=np.cross(a[step]-a[0],a[2*step]-a[0]); nrm=np.linalg.norm(norm_)
                 if nrm<1e-13:continue
                 fac=.79+.26*abs(float(norm_[2]/nrm))
                 colr=[int(col[k:k+2],16) for k in (1,3,5)]
@@ -107,6 +113,9 @@ def shaded_svg(d):
         def xy(p):
             return f'{x+bw/2+(p[0]-mid[0])*scale:.2f},{y+bh/2-(p[1]-mid[1])*scale:.2f}'
         result=[]
+        if whole and poincare:
+            mid=np.zeros(2);scale=.46*min(bw,bh)
+            result.append(f'<circle cx="{x+bw/2:.2f}" cy="{y+bh/2:.2f}" r="{scale:.2f}" fill="#eef3f5" stroke="#526b78" stroke-width="1.2"/>')
         for z,pts,col,i in sorted(rows,key=lambda a:a[0]):
             alpha=.58 if whole else .78
             result.append(f'<polygon points="{" ".join(xy(v) for v in pts)}" fill="{col}" fill-opacity="{alpha}" stroke="#384c5c" stroke-opacity=".82" stroke-width=".8" stroke-linejoin="round"/>')
@@ -115,6 +124,7 @@ def shaded_svg(d):
     brick=[(c['cell'],COLORS[(c['cell']*3)%len(COLORS)],c['canonical_polys']) for c in d['cells'] if c['tile']==0]
     ref=[(0,'#b4d7e5',d['reference_cell'])]
     caption=('Complete exterior faces sampled; unbounded cell continues beyond window.' if d['partial'] else 'All cell faces included. Ideal vertices lie on the sphere at infinity.' if d['ideal_vertices'] else 'All faces of each complete cell shown.')
+    if poincare:caption='Poincare ball: curved geodesic faces of complete cells; finite certified sample.'
     return ('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480">'
       '<rect width="100%" height="100%" fill="white"/>'
       f'<text x="20" y="30" font-family="Arial" font-size="21" font-weight="bold" fill="#1e3550">{d["name"]} · n={d["n"]} · {d["cell_type"]}</text>'
